@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GrTi – Cannabis Bewertung</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/leaf-192.png">
+
+<meta name="theme-color" content="#2e7d32">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #e8f5e9;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background: #2e7d32;
+        color: white;
+        padding: 18px 16px;
+        text-align: center;
+    }
+    header img {
+        width: 56px;
+        margin-bottom: 6px;
+    }
+    header h1 {
+        margin: 4px 0 0 0;
+        font-size: 1.4rem;
+    }
+    .section {
+        background: white;
+        margin: 12px;
+        padding: 14px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    h2 {
+        margin-top: 0;
+        color: #2e7d32;
+        font-size: 1.1rem;
+    }
+    h3 {
+        margin-bottom: 6px;
+        margin-top: 10px;
+        font-size: 1rem;
+        color: #388e3c;
+    }
+    label {
+        display: block;
+        padding: 4px 0;
+        font-size: 0.98rem;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #aaa;
+        margin-top: 4px;
+        font-size: 0.98rem;
+        box-sizing: border-box;
+    }
+    .checkbox-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+    .checkbox-row label {
+        width: 28%;
+    }
+    footer {
+        text-align: center;
+        font-size: 0.75rem;
+        color: #555;
+        padding: 10px 8px 16px;
+    }
+    button {
+        background: #2e7d32;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 20px;
+        font-size: 0.95rem;
+        margin-top: 8px;
+    }
+</style>
+
+<script>
+// Speichern aller Inputs in localStorage
+function save() {
+    const data = {};
+    document.querySelectorAll("input").forEach(el => {
+        if (!el.id) return;
+        if (el.type === "checkbox") data[el.id] = el.checked;
+        if (el.type === "text") data[el.id] = el.value;
+    });
+    localStorage.setItem("GrTiForm", JSON.stringify(data));
+}
+
+// Laden beim Start
+function load() {
+    const raw = localStorage.getItem("GrTiForm");
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    document.querySelectorAll("input").forEach(el => {
+        if (!el.id) return;
+        if (el.type === "checkbox") el.checked = !!data[el.id];
+        if (el.type === "text") el.value = data[el.id] || "";
+    });
+}
+
+// Zurücksetzen
+function resetForm() {
+    if (!confirm("Alle gespeicherten Daten löschen?")) return;
+    localStorage.removeItem("GrTiForm");
+    document.querySelectorAll("input").forEach(el => {
+        if (el.type === "checkbox") el.checked = false;
+        if (el.type === "text") el.value = "";
+    });
+}
+
+// Service Worker registrieren
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js");
+    });
+}
+
+window.addEventListener("load", load);
+</script>
+
+</head>
+<body>
+
+<header>
+    <!-- Platzhalter-Icon, ersetze src durch dein eigenes Bild -->
+    <img src="icons/leaf-192.png" alt="Hanfblatt">
+    <h1>GrTi – Cannabis Bewertung</h1>
+</header>
+
+<div class="section">
+    <h2>1. Allgemeine Informationen</h2>
+    <label>Strain-Name:
+        <input id="strain" type="text" oninput="save()">
+    </label>
+
+    <h3>Typ</h3>
+    <label><input id="indica" type="checkbox" onclick="save()"> Indica</label>
+    <label><input id="sativa" type="checkbox" onclick="save()"> Sativa</label>
+    <label><input id="hybrid" type="checkbox" onclick="save()"> Hybrid</label>
+
+    <h3>Konsumform</h3>
+    <label><input id="blüte" type="checkbox" onclick="save()"> Blüte</label>
+    <label><input id="hash" type="checkbox" onclick="save()"> Hash</label>
+    <label><input id="vape" type="checkbox" onclick="save()"> Vape</label>
+    <label><input id="edible" type="checkbox" onclick="save()"> Edible</label>
+    <label><input id="konzentrat" type="checkbox" onclick="save()"> Konzentrate</label>
+</div>
+
+<div class="section">
+    <h2>2. Optik</h2>
+
+    <h3>Bewertung (1–10)</h3>
+    <div class="checkbox-row">
+        <label><input id="optik1" type="checkbox" onclick="save()"> 1</label>
+        <label><input id="optik2" type="checkbox" onclick="save()"> 2</label>
+        <label><input id="optik3" type="checkbox" onclick="save()"> 3</label>
+        <label><input id="optik4" type="checkbox" onclick="save()"> 4</label>
+        <label><input id="optik5" type="checkbox" onclick="save()"> 5</label>
+        <label><input id="optik6" type="checkbox" onclick="save()"> 6</label>
+        <label><input id="optik7" type="checkbox" onclick="save()"> 7</label>
+        <label><input id="optik8" type="checkbox" onclick="save()"> 8</label>
+        <label><input id="optik9" type="checkbox" onclick="save()"> 9</label>
+        <label><input id="optik10" type="checkbox" onclick="save()"> 10</label>
+    </div>
+
+    <h3>Merkmale</h3>
+    <label><input id="trichome_viele" type="checkbox" onclick="save()"> Viele Trichome</label>
+    <label><input id="trichome_wenig" type="checkbox" onclick="save()"> Wenige Trichome</label>
+    <label><input id="frostig" type="checkbox" onclick="save()"> Frostig</label>
+    <label><input id="sticky" type="checkbox" onclick="save()"> Sticky</label>
+    <label><input id="kompakt" type="checkbox" onclick="save()"> Kompakt</label>
+    <label><input id="fluffy" type="checkbox" onclick="save()"> Fluffy</label>
+    <label><input id="trim_gut" type="checkbox" onclick="save()"> Gut getrimmt</label>
+    <label><input id="trim_schlecht" type="checkbox" onclick="save()"> Schlecht getrimmt</label>
+    <label><input id="pistils_orange" type="checkbox" onclick="save()"> Orange Pistils</label>
+    <label><input id="lila" type="checkbox" onclick="save()"> Lila Töne</label>
+    <label><input id="hellgrün" type="checkbox" onclick="save()"> Hellgrün</label>
+    <label><input id="dunkelgrün" type="checkbox" onclick="save()"> Dunkelgrün</label>
+</div>
+
+<div class="section">
+    <h2>3. Aroma</h2>
+
+    <h3>Bewertung (1–10)</h3>
+    <div class="checkbox-row">
+        <label><input id="aroma1" type="checkbox" onclick="save()"> 1</label>
+        <label><input id="aroma2" type="checkbox" onclick="save()"> 2</label>
+        <label><input id="aroma3" type="checkbox" onclick="save()"> 3</label>
+        <label><input id="aroma4" type="checkbox" onclick="save()"> 4</label>
+        <label><input id="aroma5" type="checkbox" onclick="save()"> 5</label>
+        <label><input id="aroma6" type="checkbox" onclick="save()"> 6</label>
+        <label><input id="aroma7" type="checkbox" onclick="save()"> 7</label>
+        <label><input id="aroma8" type="checkbox" onclick="save()"> 8</label>
+        <label><input id="aroma9" type="checkbox" onclick="save()"> 9</label>
+        <label><input id="aroma10" type="checkbox" onclick="save()"> 10</label>
+    </div>
+
+    <h3>Terpene</h3>
+    <label><input id="limonen" type="checkbox" onclick="save()"> Limonen</label>
+    <label><input id="myrcen" type="checkbox" onclick="save()"> Myrcen</label>
+    <label><input id="caryophyllen" type="checkbox" onclick="save()"> Caryophyllen</label>
+    <label><input id="pinene" type="checkbox" onclick="save()"> Pinene</label>
+    <label><input id="linalool" type="checkbox" onclick="save()"> Linalool</label>
+    <label><input id="terpinolen" type="checkbox" onclick="save()"> Terpinolen</label>
+    <label><input id="humulen" type="checkbox" onclick="save()"> Humulen</label>
+
+    <h3>Weitere Noten</h3>
+    <label><input id="aroma_süß" type="checkbox" onclick="save()"> Süß</label>
+    <label><input id="aroma_fruchtig" type="checkbox" onclick="save()"> Fruchtig</label>
+    <label><input id="aroma_beerig" type="checkbox" onclick="save()"> Beerig</label>
+    <label><input id="aroma_tropisch" type="checkbox" onclick="save()"> Tropisch</label>
+    <label><input id="aroma_diesel" type="checkbox" onclick="save()"> Diesel</label>
+    <label><input id="aroma_skunk" type="checkbox" onclick="save()"> Skunk</label>
+    <label><input id="aroma_käse" type="checkbox" onclick="save()"> Käse</label>
+    <label><input id="aroma_kräuterig" type="checkbox" onclick="save()"> Kräuterig</label>
+    <label><input id="aroma_schoko" type="checkbox" onclick="save()"> Schokolade</label>
+    <label><input id="aroma_vanille" type="checkbox" onclick="save()"> Vanille</label>
+</div>
+
+<div class="section">
+    <h2>4. Geschmack</h2>
+
+    <h3>Bewertung (1–10)</h3>
+    <div class="checkbox-row">
+        <label><input id="taste1" type="checkbox" onclick="save()"> 1</label>
+        <label><input id="taste2" type="checkbox" onclick="save()"> 2</label>
+        <label><input id="taste3" type="checkbox" onclick="save()"> 3</label>
+        <label><input id="taste4" type="checkbox" onclick="save()"> 4</label>
+        <label><input id="taste5" type="checkbox" onclick="save()"> 5</label>
+        <label><input id="taste6" type="checkbox" onclick="save()"> 6</label>
+        <label><input id="taste7" type="checkbox" onclick="save()"> 7</label>
+        <label><input id="taste8" type="checkbox" onclick="save()"> 8</label>
+        <label><input id="taste9" type="checkbox" onclick="save()"> 9</label>
+        <label><input id="taste10" type="checkbox" onclick="save()"> 10</label>
+    </div>
+
+    <h3>Geschmacksrichtungen</h3>
+    <label><input id="taste_süß" type="checkbox" onclick="save()"> Süß</label>
+    <label><input id="taste_sauer" type="checkbox" onclick="save()"> Sauer</label>
+    <label><input id="taste_herb" type="checkbox" onclick="save()"> Herb</label>
+    <label><input id="taste_cremig" type="checkbox" onclick="save()"> Cremig</label>
+    <label><input id="taste_scharf" type="checkbox" onclick="save()"> Scharf</label>
+    <label><input id="taste_smooth" type="checkbox" onclick="save()"> Smooth</label>
+    <label><input id="taste_harsh" type="checkbox" onclick="save()"> Harsh</label>
+    <label><input id="taste_beerig" type="checkbox" onclick="save()"> Beerig</label>
+    <label><input id="taste_tropisch" type="checkbox" onclick="save()"> Tropisch</label>
+    <label><input id="taste_zitrus" type="checkbox" onclick="save()"> Zitrus</label>
+    <label><input id="taste_minzig" type="checkbox" onclick="save()"> Minzig</label>
+    <label><input id="taste_kiefer" type="checkbox" onclick="save()"> Kiefer</label>
+    <label><input id="taste_schoko" type="checkbox" onclick="save()"> Schokolade</label>
+    <label><input id="taste_kaffee" type="checkbox" onclick="save()"> Kaffee</label>
+    <label><input id="taste_nussig" type="checkbox" onclick="save()"> Nussig</label>
+    <label><input id="taste_würzig" type="checkbox" onclick="save()"> Würzig</label>
+    <label><input id="taste_blumig" type="checkbox" onclick="save()"> Blumig</label>
+</div>
+
+<div class="section">
+    <h2>5. Wirkung</h2>
+
+    <h3>Intensität (1–10)</h3>
+    <div class="checkbox-row">
+        <label><input id="eff1" type="checkbox" onclick="save()"> 1</label>
+        <label><input id="eff2" type="checkbox" onclick="save()"> 2</label>
+        <label><input id="eff3" type="checkbox" onclick="save()"> 3</label>
+        <label><input id="eff4" type="checkbox" onclick="save()"> 4</label>
+        <label><input id="eff5" type="checkbox" onclick="save()"> 5</label>
+        <label><input id="eff6" type="checkbox" onclick="save()"> 6</label>
+        <label><input id="eff7" type="checkbox" onclick="save()"> 7</label>
+        <label><input id="eff8" type="checkbox" onclick="save()"> 8</label>
+        <label><input id="eff9" type="checkbox" onclick="save()"> 9</label>
+        <label><input id="eff10" type="checkbox" onclick="save()"> 10</label>
+    </div>
+
+    <h3>Art der Wirkung</h3>
+    <label><input id="eff_entspannend" type="checkbox" onclick="save()"> Entspannend</label>
+    <label><input id="eff_euphorisch" type="checkbox" onclick="save()"> Euphorisch</label>
+    <label><input id="eff_glücklich" type="checkbox" onclick="save()"> Glücklich</label>
+    <label><input id="eff_kreativ" type="checkbox" onclick="save()"> Kreativ</label>
+    <label><input id="eff_gesprächig" type="checkbox" onclick="save()"> Gesprächig</label>
+    <label><input id="eff_körperlastig" type="checkbox" onclick="save()"> Körperlastig</label>
+    <label><input id="eff_energetisch" type="checkbox" onclick="save()"> Energetisch</label>
+    <label><input id="eff_fokus" type="checkbox" onclick="save()"> Fokussteigernd</label>
+    <label><input id="eff_sedierend" type="checkbox" onclick="save()"> Sedierend</label>
+    <label><input id="eff_stoned" type="checkbox" onclick="save()"> Stoned</label>
+    <label><input id="eff_kopfhigh" type="checkbox" onclick="save()"> Kopf-High</label>
+    <label><input id="eff_couchlock" type="checkbox" onclick="save()"> Couch-Lock</label>
+
+    <h3>Onset</h3>
+    <label><input id="onset_schnell" type="checkbox" onclick="save()"> Schnell</label>
+    <label><input id="onset_mittel" type="checkbox" onclick="save()"> Mittel</label>
+    <label><input id="onset_langsam" type="checkbox" onclick="save()"> Langsam</label>
+
+    <h3>Dauer</h3>
+    <label><input id="dauer_kurz" type="checkbox" onclick="save()"> Kurz</label>
+    <label><input id="dauer_mittel" type="checkbox" onclick="save()"> Mittel</label>
+    <label><input id="dauer_lang" type="checkbox" onclick="save()"> Lang</label>
+</div>
+
+<div class="section">
+    <h2>7. Nebenwirkungen</h2>
+
+    <h3>Aufgetreten</h3>
+    <label><input id="nw_mundtrocken" type="checkbox" onclick="save()"> Trockener Mund</label>
+    <label><input id="nw_augen" type="checkbox" onclick="save()"> Trockene Augen</label>
+    <label><input id="nw_paranoia" type="checkbox" onclick="save()"> Paranoia</label>
+    <label><input id="nw_herzrasen" type="checkbox" onclick="save()"> Herzrasen</label>
+    <label><input id="nw_müdigkeit" type="checkbox" onclick="save()"> Müdigkeit</label>
+    <label><input id="nw_schwindel" type="checkbox" onclick="save()"> Schwindel</label>
+    <label><input id="nw_hunger" type="checkbox" onclick="save()"> Hunger</label>
+    <label><input id="nw_nervosität" type="checkbox" onclick="save()"> Nervosität</label>
+    <label><input id="nw_keine" type="checkbox" onclick="save()"> Keine</label>
+
+    <h3>Intensität (1–10)</h3>
+    <div class="checkbox-row">
+        <label><input id="nw1" type="checkbox" onclick="save()"> 1</label>
+        <label><input id="nw2" type="checkbox" onclick="save()"> 2</label>
+        <label><input id="nw3" type="checkbox" onclick="save()"> 3</label>
+        <label><input id="nw4" type="checkbox" onclick="save()"> 4</label>
+        <label><input id="nw5" type="checkbox" onclick="save()"> 5</label>
+        <label><input id="nw6" type="checkbox" onclick="save()"> 6</label>
+        <label><input id="nw7" type="checkbox" onclick="save()"> 7</label>
+        <label><input id="nw8" type="checkbox" onclick="save()"> 8</label>
+        <label><input id="nw9" type="checkbox" onclick="save()"> 9</label>
+        <label><input id="nw10" type="checkbox" onclick="save()"> 10</label>
+    </div>
+
+    <button onclick="resetForm()">Zurücksetzen</button>
+</div>
+
+<footer>
+    GrTi – lokale Cannabis-Bewertung (Daten bleiben auf deinem Gerät)
+</footer>
+
+</body>
+</html>
